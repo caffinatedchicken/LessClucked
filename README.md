@@ -52,7 +52,8 @@ Once we know what a domain does, it can go in [bawk.txt](bawk.txt), with the rea
 
 ## How it protects you
 
-- Private, reserved and huge IP ranges are rejected. `allowlist.txt` always wins.
+- Private, reserved and huge IP ranges are rejected. `allowlist.txt` always wins. It covers updates, antivirus,
+  certificates and Danish essentials, and `build` tells you when a source tried to block one of them.
 - An empty, tiny or suddenly doubled update is quarantined, and the last good version stays.
   After checking it, accept it with `update --accept NAME`.
 - Sources that stop responding, or have not changed in months, are dropped from the lists.
@@ -66,7 +67,7 @@ Once we know what a domain does, it can go in [bawk.txt](bawk.txt), with the rea
 
 ## Status
 
-v0.3.1, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more verified sources, a statistics page.
+v0.3.2, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more verified sources, a statistics page.
 
 ## Licence
 

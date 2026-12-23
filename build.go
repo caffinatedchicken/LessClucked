@@ -33,10 +33,16 @@ type FileInfo struct {
 	Sources []string `json:"sources"`
 }
 
+// Protected is something a source wanted blocked and the allowlist refused.
+type Protected struct {
+	Value  string `json:"value"`
+	Source string `json:"source"`
+}
+
 type Manifest struct {
 	Generator   string       `json:"generator"`
 	GeneratedAt string       `json:"generated_at"`
-	Allowlisted int          `json:"removed_by_allowlist"`
+	Protected   []Protected  `json:"protected_by_allowlist"`
 	Files       []FileInfo   `json:"files"`
 	Sources     []SourceInfo `json:"sources"`
 }
@@ -72,7 +78,7 @@ func short(p netip.Prefix) string {
 // build writes all lists to dir. In public mode only publish: true sources are
 // used, and sources with different licence groups never share a file.
 func build(db *Store, cfg *Config, allow *Allowlist, dir string, public bool, now time.Time) (*Manifest, error) {
-	m := &Manifest{Generator: "LessClucked " + version, GeneratedAt: now.UTC().Format(time.RFC3339)}
+	m := &Manifest{Protected: []Protected{}, Generator: "LessClucked " + version, GeneratedAt: now.UTC().Format(time.RFC3339)}
 	type bucket struct {
 		values  map[string]bool
 		sources []*Source
@@ -108,11 +114,11 @@ func build(db *Store, cfg *Config, allow *Allowlist, dir string, public bool, no
 					return nil, err
 				}
 				if allow.hasNet(p) {
-					m.Allowlisted++
+					m.Protected = append(m.Protected, Protected{r.Value, s.Name})
 					continue
 				}
 			} else if allow.hasDomain(r.Value) {
-				m.Allowlisted++
+				m.Protected = append(m.Protected, Protected{r.Value, s.Name})
 				continue
 			}
 			key := r.List

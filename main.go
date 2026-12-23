@@ -90,6 +90,9 @@ func run(ctx context.Context, args []string, w io.Writer, f *Fetcher, now time.T
 		for _, x := range m.Files {
 			fmt.Fprintf(w, "%-44s %7d entries\n", x.Name, x.Entries)
 		}
+		for _, p := range m.Protected {
+			fmt.Fprintf(w, "protected %s from %s\n", p.Value, p.Source)
+		}
 		for _, s := range m.Sources {
 			if s.Excluded != "" {
 				fmt.Fprintf(w, "left out %s: %s\n", s.Name, s.Excluded)
@@ -223,7 +226,7 @@ func cmdWhy(w io.Writer, db *Store, allow *Allowlist, trial map[string]bool, q s
 		fmt.Fprintf(w, "%s%s: %s on %s, %s (first seen %s, last seen %s)\n", q, via, h.Source, h.List, state, stamp(h.First), stamp(h.Last))
 	}
 	if allowed {
-		fmt.Fprintln(w, "It is on the allowlist, so it is never blocked.")
+		fmt.Fprintln(w, "The allowlist protects it, so it is never blocked.")
 	}
 	return nil
 }

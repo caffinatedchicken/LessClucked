@@ -333,6 +333,35 @@ func TestOwnList(t *testing.T) {
 	}
 }
 
+func TestAllowlistParents(t *testing.T) {
+	h := newHarness(t)
+	h.file("allowlist.txt", "update.vendor.net\n*.bank.org\n")
+	h.file("sources.yaml", "sources:\n  - {name: a, url: SRV/a, format: hosts, list: threats-domains}\n")
+	h.body["/a"] = "0.0.0.0 vendor.net update.vendor.net ads.vendor.net login.bank.org evil.org\n"
+	h.must("update")
+	out := h.must("build", "--out", h.dir+"/out")
+	if !strings.Contains(out, "protected vendor.net from a") {
+		t.Error(out)
+	}
+	if s := h.read("out/threats-domains.txt"); !strings.HasSuffix(s, "\n\nads.vendor.net\nevil.org\n") {
+		t.Error(s)
+	}
+	a, err := loadAllowlist("allowlist.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, d := range []string{"xp.apple.com", "mwbsys.com", "wdcp.microsoft.com", "login.mitid.dk"} {
+		if !a.hasDomain(d) {
+			t.Errorf("%s is not protected", d)
+		}
+	}
+	for _, d := range []string{"ads.google.com", "dao-as.cc", "weather-analytics-events.apple.com", "watson.telemetry.microsoft.com"} {
+		if a.hasDomain(d) {
+			t.Errorf("%s should not be protected", d)
+		}
+	}
+}
+
 func TestShippedConfig(t *testing.T) {
 	if _, err := loadConfig("sources.yaml"); err != nil {
 		t.Error(err)

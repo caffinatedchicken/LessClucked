@@ -88,11 +88,12 @@ func cleanDomain(s string) (string, string) {
 // Allowlist always wins over every source.
 type Allowlist struct {
 	domains, suffixes map[string]bool
+	parents           map[string]bool // blocking one of these in DNS would block a protected name below it
 	nets              []netip.Prefix
 }
 
 func loadAllowlist(path string) (*Allowlist, error) {
-	a := &Allowlist{domains: map[string]bool{}, suffixes: map[string]bool{}}
+	a := &Allowlist{domains: map[string]bool{}, suffixes: map[string]bool{}, parents: map[string]bool{}}
 	f, err := os.Open(path)
 	if err != nil {
 		return nil, err
@@ -111,11 +112,19 @@ func loadAllowlist(path string) (*Allowlist, error) {
 			a.nets = append(a.nets, netip.PrefixFrom(ip, ip.BitLen()))
 		} else if rest, ok := strings.CutPrefix(line, "*."); ok {
 			a.suffixes[rest] = true
+			a.protectParents(rest)
 		} else {
 			a.domains[line] = true
+			a.protectParents(line)
 		}
 	}
 	return a, sc.Err()
+}
+
+func (a *Allowlist) protectParents(d string) {
+	for _, d, ok := strings.Cut(d, "."); ok; _, d, ok = strings.Cut(d, ".") {
+		a.parents[d] = true
+	}
 }
 
 func (a *Allowlist) hasNet(p netip.Prefix) bool {
@@ -128,7 +137,7 @@ func (a *Allowlist) hasNet(p netip.Prefix) bool {
 }
 
 func (a *Allowlist) hasDomain(d string) bool {
-	if a.domains[d] {
+	if a.domains[d] || a.parents[d] {
 		return true
 	}
 	for {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2
+
+- Fixed: `xp.apple.com` was in `telemetry-domains` in 0.3.0 and 0.3.1, and in the public list for about an hour. Apple lists it for software updates.
+- Allowlist: system updates, antivirus updates, certificate checks and browser updates are now protected.
+- Allowlist: a protected name also protects the domains above it. Before, blocking `example.com` could still take `update.example.com` with it.
+- `build` and `manifest.json` show what the allowlist stopped, and which source wanted it blocked.
+
 ## 0.3.1
 
 - `overlap` no longer lets a source on trial make the others look like copies. StevenBlack includes all of someonewhocares, which then wrongly showed as 0% unique.
