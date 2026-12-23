@@ -75,6 +75,33 @@ func short(p netip.Prefix) string {
 	return p.String()
 }
 
+// Shown as the list's name in ad blockers.
+var titles = map[string]string{
+	"threats-domains.open":          "Scams and phishing",
+	"threats-domains.dandelicence":  "Nordic scams",
+	"threats-domains.noncommercial": "More threats",
+	"privacy-domains.gpl3":          "Ads and tracking",
+	"privacy-domains.dandelicence":  "Nordic ads",
+	"privacy-domains.noncommercial": "More ads and tracking",
+	"telemetry-domains.gpl3":        "Telemetry from devices and apps",
+}
+
+func title(key string) string {
+	if t := titles[key]; t != "" {
+		return "LessClucked - " + t
+	}
+	return "LessClucked - " + key
+}
+
+// expires tells ad blockers how often to fetch a list. Without it, uBlock Origin
+// waits seven days, and many scam sites do not live that long.
+func expires(list string) string {
+	if strings.HasPrefix(list, "threats") {
+		return "6 hours"
+	}
+	return "24 hours"
+}
+
 // build writes all lists to dir. In public mode only publish: true sources are
 // used, and sources with different licence groups never share a file.
 func build(db *Store, cfg *Config, allow *Allowlist, dir string, public bool, now time.Time) (*Manifest, error) {
@@ -178,8 +205,8 @@ func build(db *Store, cfg *Config, allow *Allowlist, dir string, public bool, no
 			slices.Sort(lines)
 		}
 		var names []string
-		head := fmt.Sprintf("# LessClucked: %s\n# Generated: %s\n# Entries: %d\n# Changed from the originals: merged, cleaned, sorted.\n",
-			key, m.GeneratedAt, len(lines))
+		head := fmt.Sprintf("# Title: %s\n# Expires: %s\n# Homepage: https://github.com/caffinatedchicken/LessClucked\n# List: %s\n# Generated: %s\n# Entries: %d\n# Changed from the originals: merged, cleaned, sorted.\n",
+			title(key), expires(list), key, m.GeneratedAt, len(lines))
 		if !public {
 			head += "# LOCAL USE ONLY: may contain data that must not be redistributed.\n"
 		}

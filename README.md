@@ -12,7 +12,9 @@ It is not a replacement for a paid threat feed. It is only as good as the free s
 [![Update lists](https://github.com/caffinatedchicken/LessClucked/actions/workflows/update.yml/badge.svg)](https://github.com/caffinatedchicken/LessClucked/actions/workflows/update.yml)
 
 Free, no account. Copy an address into uBlock Origin, AdGuard, Pi-hole or anything else that takes a list of domains.
-GitHub rebuilds them every six hours. The date is at the top of each file.
+GitHub rebuilds them every six hours, at the same address, so your program can fetch the new version by itself.
+Each file asks to be fetched every 6 hours (threats) or 24 hours (the rest). uBlock Origin follows that; other
+programs may have a setting of their own. The date is at the top of each file.
 
 | Stops | Address |
 |---|---|
@@ -85,7 +87,7 @@ Once we know what a domain does, it can go in [bawk.txt](bawk.txt), with the rea
 
 ## Status
 
-v0.3.2, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more verified sources, a statistics page.
+v0.3.3, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more verified sources, a statistics page.
 
 ## Licence
 

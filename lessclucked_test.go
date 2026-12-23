@@ -9,6 +9,7 @@ import (
 	"net/netip"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -223,6 +224,16 @@ func TestPublicNeverLeaks(t *testing.T) {
 		if strings.Contains(s, "only-a.net") && strings.Contains(s, "only-b.net") {
 			t.Errorf("%s mixes licences", f.Name())
 		}
+	}
+	// The pattern uBlock Origin uses to read a list's header.
+	for f, want := range map[string]string{"pub/privacy-domains.noncommercial.txt": "24 hours", "pub/privacy-domains.sharealike.hosts": "24 hours"} {
+		m := regexp.MustCompile(`(?im)^(?:! *|# +)Expires: *(.+)$`).FindStringSubmatch(h.read(f))
+		if m == nil || m[1] != want {
+			t.Errorf("%s: no Expires for ad blockers: %v", f, m)
+		}
+	}
+	if expires("threats-domains") != "6 hours" {
+		t.Error("threats should be fetched often")
 	}
 	if strings.Contains(h.read("t.db"), "45.9.148.7") {
 		t.Error("the public database still holds local-only data")

@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.3
 
+- Lists now say how often they should be fetched. Without that, uBlock Origin only looked once a week.
+- Lists have a readable name in ad blockers.
 - Added an NFO file. Every proper release has one.
 
 ## 0.3.2
