@@ -4,6 +4,7 @@ Terms were read on 2026-12-23. This is a hobby project's reading of them, not le
 
 | Source | Kind | Public? | Terms |
 |---|---|---|---|
+| [BAWK list](bawk.txt) | Ads and telemetry others miss | Yes | Ours, GPL-3.0 |
 | [someonewhocares](https://someonewhocares.org/hosts/) | Domains | Yes | Non-commercial redistribution, keep URL and attribution |
 | [EasyPrivacy](https://easylist.to/pages/licence.html) | Tracking domains | Yes | GPL-3.0+ or CC BY-SA 3.0+, credit "The EasyList authors" |
 | [EasyList](https://easylist.to/pages/licence.html) | Ad domains | Yes | Same as EasyPrivacy |

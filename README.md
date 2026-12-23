@@ -40,6 +40,13 @@ Add a block to `sources.yaml`. Formats: `hosts`, `plain`, `adblock`, `spamhaus-j
 Use `trial: true` to record a new source for a while before trusting it.
 Keep `publish: false` until you have read its terms.
 
+## Finding what is missing
+
+    ./lessclucked gaps samsung
+
+This compares our lists with the sources marked `trial: true`. The result is a list of candidates, not proof.
+Once we know what a domain does, it can go in [bawk.txt](bawk.txt), with the reason next to it.
+
 ## How it protects you
 
 - Private, reserved and huge IP ranges are rejected. `allowlist.txt` always wins.
@@ -56,7 +63,7 @@ Keep `publish: false` until you have read its terms.
 
 ## Status
 
-v0.1.2, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more verified sources, overlap statistics, a statistics page.
+v0.2.0, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more verified sources, overlap statistics, a statistics page.
 
 ## Licence
 

@@ -18,6 +18,7 @@ const usage = `LessClucked %s - free threat intelligence, no premium walls.
   lessclucked update [--public] [--force] [--accept NAME]   download and check sources
   lessclucked build  [--public] [--out DIR]                 write the lists
   lessclucked why    IP-OR-DOMAIN                           show who listed it, and when
+  lessclucked gaps   [--all] WORD                           what sources on trial have and we lack
   lessclucked status                                        show every source
 
 --public uses only sources we may redistribute, and removes all others from the database.
@@ -47,12 +48,13 @@ func run(ctx context.Context, args []string, w io.Writer, f *Fetcher, now time.T
 	public := fs.Bool("public", false, "redistributable sources only")
 	force := fs.Bool("force", false, "ignore the download interval")
 	accept := fs.String("accept", "", "accept this source's new version")
+	all := fs.Bool("all", false, "show everything")
 	out := fs.String("out", "", "output folder")
 	if err := fs.Parse(args[1:]); err != nil {
 		return err
 	}
 	switch cmd {
-	case "update", "build", "why", "status":
+	case "update", "build", "why", "gaps", "status":
 	default:
 		return fmt.Errorf("unknown command %q, try: lessclucked help", cmd)
 	}
@@ -94,6 +96,11 @@ func run(ctx context.Context, args []string, w io.Writer, f *Fetcher, now time.T
 		}
 		fmt.Fprintf(w, "written to %s\n", *out)
 		return nil
+	case "gaps":
+		if fs.NArg() != 1 || strings.HasPrefix(fs.Arg(0), "-") {
+			return fmt.Errorf("usage: lessclucked gaps [--all] WORD, for example: lessclucked gaps apple")
+		}
+		return cmdGaps(w, db, cfg, allow, strings.ToLower(fs.Arg(0)), *all)
 	case "why":
 		if fs.NArg() != 1 {
 			return fmt.Errorf("usage: lessclucked why IP-OR-DOMAIN")

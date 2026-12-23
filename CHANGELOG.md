@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
+- New: `bawk.txt`, our own small list of ad and telemetry domains that the other sources miss.
+- New: `lessclucked gaps WORD` shows what sources on trial have and our lists do not.
 - Allowlist: Danish public services, PostNord and DAO are protected. Facebook is no longer protected.
 
 ## 0.1.2

@@ -290,6 +290,44 @@ func TestTrial(t *testing.T) {
 	}
 }
 
+func TestGaps(t *testing.T) {
+	h := newHarness(t)
+	h.file("sources.yaml", `sources:
+  - {name: a, url: SRV/a, format: hosts, list: privacy-domains}
+  - {name: other, url: SRV/o, format: hosts, list: privacy-domains, trial: true}
+`)
+	h.body["/a"] = "0.0.0.0 ads.apple.net\n"
+	h.body["/o"] = "0.0.0.0 ads.apple.net eu.ads.apple.net new.apple.net other.org apple.safe.net\n"
+	h.must("update")
+	out := h.must("gaps", "Apple")
+	if !strings.Contains(out, "2 already blocked, 1 missing") || !strings.Contains(out, "new.apple.net") ||
+		strings.Contains(out, "other.org") || strings.Contains(out, "safe.net") {
+		t.Error(out)
+	}
+}
+
+// Every line in our own list must be valid, unique and explained.
+func TestOwnList(t *testing.T) {
+	b, err := os.ReadFile("bawk.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]bool{}
+	for line := range strings.Lines(string(b)) {
+		d, why, _ := strings.Cut(line, "#")
+		if d = strings.TrimSpace(d); d == "" {
+			continue
+		}
+		if _, bad := cleanDomain(d); bad != "" || seen[d] || strings.TrimSpace(why) == "" {
+			t.Errorf("%q: %s, seen before: %v, reason: %q", d, bad, seen[d], strings.TrimSpace(why))
+		}
+		seen[d] = true
+	}
+	if len(seen) == 0 {
+		t.Error("empty")
+	}
+}
+
 func TestShippedConfig(t *testing.T) {
 	if _, err := loadConfig("sources.yaml"); err != nil {
 		t.Error(err)

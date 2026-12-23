@@ -6,6 +6,22 @@
 # list            must end in -ip or -domains.
 
 sources:
+  # Our own small list. See bawk.txt for the rules.
+  - name: bawk
+    url: https://raw.githubusercontent.com/caffinatedchicken/LessClucked/main/bawk.txt
+    homepage: https://github.com/caffinatedchicken/LessClucked/blob/main/bawk.txt
+    format: plain
+    list: privacy-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: LessClucked, BAWK Collective
+    publish: true
+    interval_hours: 6
+    # A tiny list may double overnight without anything being wrong.
+    max_growth: 1000
+    max_shrink: 0.01
+    max_unchanged_days: 3650
+
   - name: someonewhocares
     url: https://someonewhocares.org/hosts/hosts
     homepage: https://someonewhocares.org/hosts/
