@@ -74,4 +74,8 @@ v0.3.2, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more
 The program is GPL-3.0. **The lists are not**: each keeps the terms of its sources,
 written at the top of every file and in [SOURCES.md](SOURCES.md).
 
+---
+
+*No wallets were harmed in the making of this blocklist.* ([NFO](LESSCLUCKED.NFO))
+
 Part of the BAWK Collective. WE ARE THE BAWK.
