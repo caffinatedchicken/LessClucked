@@ -7,7 +7,25 @@ It downloads them, cleans them, removes duplicates and remembers who listed what
 
 It is not a replacement for a paid threat feed. It is only as good as the free sources behind it.
 
-## Try it
+## Get the lists
+
+[![Update lists](https://github.com/caffinatedchicken/LessClucked/actions/workflows/update.yml/badge.svg)](https://github.com/caffinatedchicken/LessClucked/actions/workflows/update.yml)
+
+Free, no account. Copy an address into uBlock Origin, AdGuard, Pi-hole or anything else that takes a list of domains.
+GitHub rebuilds them every six hours. The date is at the top of each file.
+
+| Stops | Address |
+|---|---|
+| **Scams and phishing** (start here) | [`threats-domains.open.txt`](https://raw.githubusercontent.com/caffinatedchicken/LessClucked/lists/threats-domains.open.txt) |
+| **Nordic scams**, such as fake parcel messages | [`threats-domains.dandelicence.txt`](https://raw.githubusercontent.com/caffinatedchicken/LessClucked/lists/threats-domains.dandelicence.txt) |
+| **More threats**, for non-commercial use | [`threats-domains.noncommercial.txt`](https://raw.githubusercontent.com/caffinatedchicken/LessClucked/lists/threats-domains.noncommercial.txt) |
+| **Ads and tracking**. May break a few sites | [`privacy-domains.gpl3.txt`](https://raw.githubusercontent.com/caffinatedchicken/LessClucked/lists/privacy-domains.gpl3.txt) |
+| **What Windows, phones, TVs and apps report home**. For DNS blockers | [`telemetry-domains.gpl3.txt`](https://raw.githubusercontent.com/caffinatedchicken/LessClucked/lists/telemetry-domains.gpl3.txt) |
+
+Everything, including hosts files, checksums and the history database: [the `lists` branch](../../tree/lists).
+It is replaced on every update instead of growing, so the project stays small to copy.
+
+## Run it yourself
 
 Needs Go 1.25+ and a C compiler (gcc), because SQLite is built in.
 
@@ -20,7 +38,7 @@ On Windows, `run.bat` does the first two in one go.
 
 Your lists land in `dist/local`. They may include sources you can use but not share.
 
-## Public lists
+## About the files
 
 GitHub Actions updates the [`lists`](../../tree/lists) branch every six hours, using only sources
 whose terms allow redistribution. Each source is still downloaded no more often than its own interval.
