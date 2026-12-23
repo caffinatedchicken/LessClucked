@@ -1,0 +1,41 @@
+name: Update lists
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      accept:
+        description: Name of a quarantined source to accept
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lists
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - run: go build -o lessclucked .
+      - run: ./publish.sh restore
+      - name: Download and check sources
+        env:
+          ACCEPT: ${{ inputs.accept }}
+        run: ./lessclucked update --public --accept "$ACCEPT"
+      - run: ./lessclucked build --public
+      - name: Publish
+        env:
+          GH_PUSH_TOKEN: ${{ github.token }}
+        run: ./publish.sh push

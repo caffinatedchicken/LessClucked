@@ -1,0 +1,83 @@
+# Add a source by adding a block. See SOURCES.md for what each one is.
+#
+# publish: true   may go in the public lists. Needs license, license_group and attribution.
+# publish: false  local use only, never uploaded.
+# trial: true     fetched and recorded, but kept out of every list.
+# list            must end in -ip or -domains.
+
+sources:
+  - name: someonewhocares
+    url: https://someonewhocares.org/hosts/hosts
+    homepage: https://someonewhocares.org/hosts/
+    format: hosts
+    list: privacy-domains
+    sections:
+      hijack-sites: threats-domains
+      spyware-sites: threats-domains
+      maybe-spy: privacy-domains
+      malware-sites: threats-domains
+      pegasus-spyware-sites: threats-domains
+      ecard-scam-sites: threats-domains
+      # Left out: not clearly a threat or a tracker, or likely to break things.
+      shortcut-examples: skip
+      wiki-spam-sites: skip
+      crypto sites: skip
+      windows10: skip
+      shock-sites: skip
+    license: Non-commercial redistribution with URL and attribution kept
+    license_group: noncommercial
+    attribution: Dan Pollock, someonewhocares.org
+    publish: true
+    interval_hours: 24
+    min_entries: 5000
+
+  - name: easyprivacy
+    url: https://easylist.to/easylist/easyprivacy.txt
+    homepage: https://easylist.to/
+    format: adblock
+    list: privacy-domains
+    # Rules marked third-party only mean "block it on other sites". A domain list
+    # cannot say that, so they are skipped. Set to true to include them anyway.
+    third_party: false
+    license: CC BY-SA 3.0 or later (https://creativecommons.org/licenses/by-sa/3.0/), or GPL-3.0 or later
+    license_group: sharealike
+    attribution: The EasyList authors
+    publish: true
+    interval_hours: 24
+    min_entries: 1000
+
+  # Local only until redistribution is confirmed.
+  - name: urlhaus
+    url: https://urlhaus.abuse.ch/downloads/hostfile/
+    homepage: https://urlhaus.abuse.ch/
+    format: hosts
+    list: threats-domains
+    interval_hours: 12
+    publish: false
+
+  - name: spamhaus-drop
+    url: https://www.spamhaus.org/drop/drop_v4.json
+    homepage: https://www.spamhaus.org/drop/terms/
+    format: spamhaus-json
+    list: threats-ip
+    interval_hours: 24
+    min_entries: 100
+    publish: false
+
+  - name: dshield
+    url: https://feeds.dshield.org/block.txt
+    homepage: https://isc.sans.edu/feeds_doc.html
+    format: dshield
+    list: threats-ip
+    interval_hours: 6
+    min_entries: 5
+    publish: false
+
+  - name: blocklist-de
+    url: https://lists.blocklist.de/lists/all.txt
+    homepage: https://www.blocklist.de/en/index.html
+    format: plain
+    list: threats-ip
+    interval_hours: 12
+    min_entries: 500
+    publish: false

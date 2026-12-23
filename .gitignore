@@ -1,0 +1,6 @@
+lessclucked
+lessclucked.exe
+*.db
+*.db-*
+*.db.gz
+dist/

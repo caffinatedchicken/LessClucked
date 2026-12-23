@@ -1,0 +1,41 @@
+# Never blocked, whatever a source says. Always wins.
+# "example.com" protects that exact name only, so ads.example.com can still be blocked.
+# "*.example.com" protects example.com and everything under it.
+
+# Public DNS. Blocking these can take a whole network offline.
+1.1.1.1
+1.0.0.1
+8.8.8.8
+8.8.4.4
+9.9.9.9
+149.112.112.112
+2606:4700:4700::1111
+2606:4700:4700::1001
+2001:4860:4860::8888
+2001:4860:4860::8844
+2620:fe::fe
+
+# Shared by huge numbers of ordinary sites and users.
+google.com
+www.google.com
+youtube.com
+www.youtube.com
+microsoft.com
+www.microsoft.com
+apple.com
+www.apple.com
+amazon.com
+www.amazon.com
+cloudflare.com
+facebook.com
+www.facebook.com
+wikipedia.org
+github.com
+www.github.com
+raw.githubusercontent.com
+objects.githubusercontent.com
+gitlab.com
+dropbox.com
+www.dropbox.com
+drive.google.com
+docs.google.com
