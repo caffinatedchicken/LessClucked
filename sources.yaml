@@ -40,21 +40,97 @@ sources:
     # cannot say that, so they are skipped. Set to true to include them anyway.
     third_party: false
     license: CC BY-SA 3.0 or later (https://creativecommons.org/licenses/by-sa/3.0/), or GPL-3.0 or later
-    license_group: sharealike
+    license_group: gpl3
     attribution: The EasyList authors
     publish: true
     interval_hours: 24
     min_entries: 1000
 
-  # Local only until redistribution is confirmed.
+  - name: easylist
+    url: https://easylist.to/easylist/easylist.txt
+    homepage: https://easylist.to/
+    format: adblock
+    list: privacy-domains
+    license: CC BY-SA 3.0 or later (https://creativecommons.org/licenses/by-sa/3.0/), or GPL-3.0 or later
+    license_group: gpl3
+    attribution: The EasyList authors
+    publish: true
+    interval_hours: 24
+    min_entries: 10000
+
+  # AdGuard's own server lists, not its full filters, which also contain EasyList.
+  - name: adguard-ads
+    url: https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/adservers.txt
+    homepage: https://github.com/AdguardTeam/AdguardFilters
+    format: adblock
+    list: privacy-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: AdGuard
+    publish: true
+    interval_hours: 24
+    min_entries: 200
+
+  - name: adguard-tracking
+    url: https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/tracking_servers.txt
+    homepage: https://github.com/AdguardTeam/AdguardFilters
+    format: adblock
+    list: privacy-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: AdGuard
+    publish: true
+    interval_hours: 24
+    min_entries: 500
+
+  # Mostly page-specific rules. The ones that block a whole site are largely scams
+  # aimed at Nordic users (fake parcel, streaming and shop sites), so they count as threats.
+  - name: nordic
+    url: https://raw.githubusercontent.com/DandelionSprout/adfilt/master/NorwegianExperimentalList%20alternate%20versions/NordicFiltersAdGuard.txt
+    homepage: https://github.com/DandelionSprout/adfilt
+    format: adblock
+    list: privacy-domains
+    page_list: threats-domains
+    license: Dandelicence 1.4 (https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md)
+    license_group: dandelicence
+    attribution: Dandelion Sprout
+    publish: true
+    interval_hours: 24
+    min_entries: 5
+
+  - name: cert-polska
+    url: https://hole.cert.pl/domains/v2/domains.txt
+    homepage: https://cert.pl/en/warning-list/
+    format: plain
+    list: threats-domains
+    license: Free for any purpose, no warranty
+    license_group: open
+    attribution: CERT Polska / NASK-PIB warning list (no endorsement implied)
+    publish: true
+    interval_hours: 6
+    min_entries: 1000
+
+  # Comparison only: it merges other lists, so it is not independent evidence.
+  - name: stevenblack
+    url: https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+    homepage: https://github.com/StevenBlack/hosts
+    format: hosts
+    list: privacy-domains
+    interval_hours: 24
+    min_entries: 10000
+    trial: true
+    publish: false
+
+  # Off: abuse.ch has required a personal key for downloads since 21 October 2026.
   - name: urlhaus
     url: https://urlhaus.abuse.ch/downloads/hostfile/
     homepage: https://urlhaus.abuse.ch/
     format: hosts
     list: threats-domains
-    interval_hours: 12
+    disabled: true
     publish: false
 
+  # Local only: redistribution is not clearly allowed.
   - name: spamhaus-drop
     url: https://www.spamhaus.org/drop/drop_v4.json
     homepage: https://www.spamhaus.org/drop/terms/

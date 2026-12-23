@@ -98,7 +98,11 @@ func run(ctx context.Context, args []string, w io.Writer, f *Fetcher, now time.T
 		if fs.NArg() != 1 {
 			return fmt.Errorf("usage: lessclucked why IP-OR-DOMAIN")
 		}
-		return cmdWhy(w, db, allow, fs.Arg(0))
+		trial := map[string]bool{}
+		for _, s := range cfg.Sources {
+			trial[s.Name] = s.Trial
+		}
+		return cmdWhy(w, db, allow, trial, fs.Arg(0))
 	default:
 		for i := range cfg.Sources {
 			s := &cfg.Sources[i]
@@ -160,7 +164,7 @@ func cmdUpdate(ctx context.Context, w io.Writer, db *Store, f *Fetcher, cfg *Con
 	return nil
 }
 
-func cmdWhy(w io.Writer, db *Store, allow *Allowlist, q string) error {
+func cmdWhy(w io.Writer, db *Store, allow *Allowlist, trial map[string]bool, q string) error {
 	q = strings.TrimSpace(q)
 	var hits []Sighting
 	var allowed bool
@@ -198,6 +202,9 @@ func cmdWhy(w io.Writer, db *Store, allow *Allowlist, q string) error {
 		state := "listed now"
 		if !h.Active {
 			state = "removed by the source"
+		}
+		if trial[h.Source] {
+			state += ", on trial so not used"
 		}
 		via := ""
 		if h.Value != q && h.Value != q+"/32" && h.Value != q+"/128" {

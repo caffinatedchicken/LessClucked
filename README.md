@@ -16,6 +16,8 @@ Needs Go 1.25+ and a C compiler (gcc), because SQLite is built in.
     ./lessclucked build
     ./lessclucked why example.com
 
+On Windows, `run.bat` does the first two in one go.
+
 Your lists land in `dist/local`. They may include sources you can use but not share.
 
 ## Public lists
@@ -25,7 +27,7 @@ whose terms allow redistribution. Each source is still downloaded no more often 
 
 | File | What | Use |
 |---|---|---|
-| `threats-domains.*` | Malware, spyware, hijacking, scams | DNS or hosts blocking |
+| `threats-domains.*` | Phishing, malware, spyware, scams | DNS or hosts blocking |
 | `privacy-domains.*` | Ads and tracking | DNS or hosts blocking |
 
 The middle part of a file name is the licence group. Sources whose terms conflict never share a file.
@@ -54,7 +56,7 @@ Keep `publish: false` until you have read its terms.
 
 ## Status
 
-v0.1, experimental. Planned: more verified sources, overlap statistics, a statistics page.
+v0.1.1, experimental. Planned: more verified sources, overlap statistics, a statistics page.
 
 ## Licence
 

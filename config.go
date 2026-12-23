@@ -18,6 +18,7 @@ type Source struct {
 	Format       string            `yaml:"format"` // hosts, plain, adblock, spamhaus-json, dshield
 	List         string            `yaml:"list"`   // which output list entries go in, e.g. threats-ip
 	Sections     map[string]string `yaml:"sections"`
+	PageList     string            `yaml:"page_list"` // adblock: list for rules that block visiting the site itself
 	License      string            `yaml:"license"`
 	LicenseGroup string            `yaml:"license_group"` // sources only share a public file if this matches
 	Attribution  string            `yaml:"attribution"`
@@ -84,6 +85,12 @@ func loadConfig(path string) (*Config, error) {
 			if l != "skip" && !validList(l) {
 				return nil, bad("section %q: bad list %q", k, l)
 			}
+		}
+		if s.PageList == "" {
+			s.PageList = s.List
+		}
+		if !validList(s.PageList) {
+			return nil, bad("bad page_list %q", s.PageList)
 		}
 		if s.Publish && (s.License == "" || !slug.MatchString(s.LicenseGroup) || s.Attribution == "") {
 			return nil, bad("publish: true needs license, license_group and attribution")

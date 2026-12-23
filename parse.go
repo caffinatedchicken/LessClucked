@@ -55,6 +55,7 @@ func init() {
 }
 
 func parse(s *Source, body string) (*Parsed, error) {
+	body = strings.TrimLeft(body, "\ufeff") // byte order mark
 	head := strings.ToLower(strings.TrimSpace(body[:min(len(body), 512)]))
 	if strings.HasPrefix(head, "<!doctype") || strings.HasPrefix(head, "<html") {
 		return nil, fmt.Errorf("got a web page instead of a list")
@@ -133,6 +134,16 @@ var (
 	abException = regexp.MustCompile(`^@@\|\|([a-zA-Z0-9._-]+)\^?(?:\$.*)?$`)
 )
 
+func wholeDomain(options string, thirdParty bool) bool {
+	switch options {
+	case "", "all", "document", "doc":
+		return true
+	case "third-party":
+		return thirdParty
+	}
+	return false
+}
+
 // parseAdblock only takes rules that mean "this whole domain". Everything else
 // (paths, element hiding, rules limited to some sites) is skipped, not guessed at.
 func parseAdblock(s *Source, body string, out *Parsed) error {
@@ -147,11 +158,15 @@ func parseAdblock(s *Source, body string, out *Parsed) error {
 			continue
 		}
 		m := abRule.FindStringSubmatch(line)
-		if m == nil || (m[2] != "" && !(m[2] == "third-party" && s.ThirdParty)) {
+		if m == nil || !wholeDomain(m[2], s.ThirdParty) {
 			out.Skipped++
 			continue
 		}
-		out.add(m[1], s.List)
+		list := s.List
+		if s.PageList != "" && m[2] != "" && m[2] != "third-party" {
+			list = s.PageList
+		}
+		out.add(m[1], list)
 	}
 	for _, d := range excepted {
 		if _, ok := out.Entries[d]; ok {

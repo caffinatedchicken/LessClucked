@@ -15,7 +15,7 @@ func hash(s string) string {
 }
 
 func (s *Source) configHash() string {
-	b, _ := json.Marshal([]any{version, s.URL, s.Format, s.List, s.Sections, s.ThirdParty})
+	b, _ := json.Marshal([]any{version, s.URL, s.Format, s.List, s.Sections, s.PageList, s.ThirdParty})
 	return hash(string(b))
 }
 

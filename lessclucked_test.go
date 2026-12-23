@@ -75,15 +75,20 @@ func TestAdblock(t *testing.T) {
 ||site.net/ads/banner.js
 ||only-here.net^$domain=x.com
 example.com##.banner
+||everything.net^$all
 ||excepted.net^
 @@||excepted.net^$~third-party
 `
 	p, _ := parse(&Source{Format: "adblock", List: "privacy-domains"}, body)
-	if len(p.Entries) != 1 || p.Entries["tracker.net"] == "" {
+	if len(p.Entries) != 2 || p.Entries["tracker.net"] == "" || p.Entries["everything.net"] == "" {
 		t.Errorf("got %v", p.Entries)
 	}
+	p, _ = parse(&Source{Format: "adblock", List: "privacy-domains", PageList: "threats-domains"}, body)
+	if p.Entries["tracker.net"] != "privacy-domains" || p.Entries["everything.net"] != "threats-domains" {
+		t.Errorf("page_list: got %v", p.Entries)
+	}
 	p, _ = parse(&Source{Format: "adblock", List: "privacy-domains", ThirdParty: true}, body)
-	if len(p.Entries) != 2 || p.Entries["third.net"] == "" {
+	if len(p.Entries) != 3 || p.Entries["third.net"] == "" {
 		t.Errorf("third_party: got %v", p.Entries)
 	}
 }
@@ -264,6 +269,24 @@ func TestQuarantineAndHistory(t *testing.T) {
 	}
 	if !strings.Contains(h.read("out/threats-domains.txt"), "x1.net") {
 		t.Error("the old lists were lost")
+	}
+}
+
+func TestTrial(t *testing.T) {
+	h := newHarness(t)
+	h.file("sources.yaml", `sources:
+  - {name: a, url: SRV/a, format: hosts, list: privacy-domains}
+  - {name: other, url: SRV/o, format: hosts, list: privacy-domains, trial: true}
+`)
+	h.body["/a"] = "0.0.0.0 used.net\n"
+	h.body["/o"] = "\ufeff0.0.0.0 compared.net\n"
+	h.must("update")
+	h.must("build", "--out", h.dir+"/out")
+	if strings.Contains(h.read("out/privacy-domains.txt"), "compared.net") {
+		t.Error("a source on trial reached a list")
+	}
+	if out := h.must("why", "compared.net"); !strings.Contains(out, "on trial") {
+		t.Error(out)
 	}
 }
 
