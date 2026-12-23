@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
+- New list: `telemetry-domains`, with HaGeZi's native tracker lists for Windows, Apple, Samsung, Amazon, LG, Roku, Xiaomi, Huawei and TikTok. The BAWK list has moved here.
+- New: `lessclucked overlap` shows what each source adds, and how old it is.
 - BAWK list: Samsung AdHub, Dropbox, Firefox, Windows and Apple app telemetry. Windows diagnostic data may affect Xbox achievements.
 
 ## 0.2.0

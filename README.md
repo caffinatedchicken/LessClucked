@@ -29,6 +29,7 @@ whose terms allow redistribution. Each source is still downloaded no more often 
 |---|---|---|
 | `threats-domains.*` | Phishing, malware, spyware, scams | DNS or hosts blocking |
 | `privacy-domains.*` | Ads and tracking | DNS or hosts blocking |
+| `telemetry-domains.*` | What Windows, phones, TVs and apps report home. May limit features | DNS blocking |
 
 The middle part of a file name is the licence group. Sources whose terms conflict never share a file.
 `.txt` is one entry per line, `.hosts` is a hosts file, `.nft` (local IP lists) defines nftables sets.
@@ -47,6 +48,8 @@ Keep `publish: false` until you have read its terms.
 This compares our lists with the sources marked `trial: true`. The result is a list of candidates, not proof.
 Once we know what a domain does, it can go in [bawk.txt](bawk.txt), with the reason next to it.
 
+`./lessclucked overlap` shows how much each source adds that nobody else has, and when it last changed.
+
 ## How it protects you
 
 - Private, reserved and huge IP ranges are rejected. `allowlist.txt` always wins.
@@ -63,7 +66,7 @@ Once we know what a domain does, it can go in [bawk.txt](bawk.txt), with the rea
 
 ## Status
 
-v0.2.0, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more verified sources, overlap statistics, a statistics page.
+v0.3.0, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more verified sources, a statistics page.
 
 ## Licence
 

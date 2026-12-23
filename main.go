@@ -19,6 +19,7 @@ const usage = `LessClucked %s - free threat intelligence, no premium walls.
   lessclucked build  [--public] [--out DIR]                 write the lists
   lessclucked why    IP-OR-DOMAIN                           show who listed it, and when
   lessclucked gaps   [--all] WORD                           what sources on trial have and we lack
+  lessclucked overlap                                       what each source adds, and how old it is
   lessclucked status                                        show every source
 
 --public uses only sources we may redistribute, and removes all others from the database.
@@ -54,7 +55,7 @@ func run(ctx context.Context, args []string, w io.Writer, f *Fetcher, now time.T
 		return err
 	}
 	switch cmd {
-	case "update", "build", "why", "gaps", "status":
+	case "update", "build", "why", "gaps", "overlap", "status":
 	default:
 		return fmt.Errorf("unknown command %q, try: lessclucked help", cmd)
 	}
@@ -96,6 +97,8 @@ func run(ctx context.Context, args []string, w io.Writer, f *Fetcher, now time.T
 		}
 		fmt.Fprintf(w, "written to %s\n", *out)
 		return nil
+	case "overlap":
+		return cmdOverlap(w, db, cfg, now)
 	case "gaps":
 		if fs.NArg() != 1 || strings.HasPrefix(fs.Arg(0), "-") {
 			return fmt.Errorf("usage: lessclucked gaps [--all] WORD, for example: lessclucked gaps apple")

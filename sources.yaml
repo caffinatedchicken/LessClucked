@@ -11,7 +11,7 @@ sources:
     url: https://raw.githubusercontent.com/caffinatedchicken/LessClucked/main/bawk.txt
     homepage: https://github.com/caffinatedchicken/LessClucked/blob/main/bawk.txt
     format: plain
-    list: privacy-domains
+    list: telemetry-domains
     license: GPL-3.0
     license_group: gpl3
     attribution: LessClucked, BAWK Collective
@@ -113,6 +113,116 @@ sources:
     publish: true
     interval_hours: 24
     min_entries: 5
+
+  # What devices, systems and apps report home. A list of its own, because it can
+  # limit features on the device. Wildcard lists: they mean the domain and all below it.
+  - name: hagezi-winoffice
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.winoffice-onlydomains.txt
+    homepage: https://github.com/hagezi/dns-blocklists
+    format: plain
+    list: telemetry-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: HaGeZi (Windows, Office and MSN)
+    publish: true
+    interval_hours: 12
+    min_entries: 20
+
+  - name: hagezi-apple
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.apple-onlydomains.txt
+    homepage: https://github.com/hagezi/dns-blocklists
+    format: plain
+    list: telemetry-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: HaGeZi (Apple)
+    publish: true
+    interval_hours: 12
+    min_entries: 20
+
+  - name: hagezi-samsung
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.samsung-onlydomains.txt
+    homepage: https://github.com/hagezi/dns-blocklists
+    format: plain
+    list: telemetry-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: HaGeZi (Samsung)
+    publish: true
+    interval_hours: 12
+    min_entries: 20
+
+  - name: hagezi-amazon
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.amazon-onlydomains.txt
+    homepage: https://github.com/hagezi/dns-blocklists
+    format: plain
+    list: telemetry-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: HaGeZi (Amazon devices, shopping and video)
+    publish: true
+    interval_hours: 12
+    min_entries: 20
+
+  - name: hagezi-lgwebos
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.lgwebos-onlydomains.txt
+    homepage: https://github.com/hagezi/dns-blocklists
+    format: plain
+    list: telemetry-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: HaGeZi (LG TVs)
+    publish: true
+    interval_hours: 12
+    min_entries: 20
+
+  - name: hagezi-roku
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.roku-onlydomains.txt
+    homepage: https://github.com/hagezi/dns-blocklists
+    format: plain
+    list: telemetry-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: HaGeZi (Roku)
+    publish: true
+    interval_hours: 12
+    min_entries: 20
+
+  - name: hagezi-xiaomi
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.xiaomi-onlydomains.txt
+    homepage: https://github.com/hagezi/dns-blocklists
+    format: plain
+    list: telemetry-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: HaGeZi (Xiaomi)
+    publish: true
+    interval_hours: 12
+    min_entries: 20
+
+  - name: hagezi-huawei
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.huawei-onlydomains.txt
+    homepage: https://github.com/hagezi/dns-blocklists
+    format: plain
+    list: telemetry-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: HaGeZi (Huawei)
+    publish: true
+    interval_hours: 12
+    min_entries: 20
+
+  - name: hagezi-tiktok
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.tiktok-onlydomains.txt
+    homepage: https://github.com/hagezi/dns-blocklists
+    format: plain
+    list: telemetry-domains
+    license: GPL-3.0
+    license_group: gpl3
+    attribution: HaGeZi (TikTok)
+    publish: true
+    interval_hours: 12
+    min_entries: 20
 
   - name: cert-polska
     url: https://hole.cert.pl/domains/v2/domains.txt
