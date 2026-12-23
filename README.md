@@ -2,9 +2,10 @@
 
 Free threat intelligence. No premium walls.
 
-LessClucked finds out what people pay for in blocklists, and builds a free version.
-It downloads public lists, cleans them, removes duplicates, remembers who listed what and when,
-and writes ready-to-use lists. It is not the same as a premium feed, and it says so below.
+A small hobby project that collects free public blocklists in one place.
+It downloads them, cleans them, removes duplicates and remembers who listed what and when.
+
+It is not a replacement for a paid threat feed. It is only as good as the free sources behind it.
 
 ## Try it
 
