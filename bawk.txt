@@ -4,7 +4,7 @@
 # - Small and hand-picked. Never copied in bulk from another list.
 # - Every line says what the domain is and how we know.
 # - Nothing needed for updates, sign-in or payment.
-# - No favourites. Ads and telemetry go on the list, whoever sends them.
+# - No favourites. Ads and telemetry go on the list, whoever sends them, including hot dog stands.
 # Find candidates with: lessclucked gaps WORD
 
 iadsdk.apple.com                     # Apple's ad system. iAd is Apple's own name for its ad framework (developer.apple.com/documentation/iad)
