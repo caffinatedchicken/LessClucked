@@ -51,7 +51,7 @@ type Sighting struct {
 type Store struct{ db *sql.DB }
 
 func openStore(path string) (*Store, error) {
-	db, err := sql.Open("sqlite3", "file:"+path+"?_foreign_keys=1&_busy_timeout=5000")
+	db, err := sql.Open("sqlite3", path+"?_foreign_keys=1&_busy_timeout=5000")
 	if err != nil {
 		return nil, err
 	}

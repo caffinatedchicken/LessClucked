@@ -56,7 +56,7 @@ Keep `publish: false` until you have read its terms.
 
 ## Status
 
-v0.1.1, experimental. Planned: more verified sources, overlap statistics, a statistics page.
+v0.1.2, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more verified sources, overlap statistics, a statistics page.
 
 ## Licence
 

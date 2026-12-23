@@ -1,0 +1,60 @@
+# Started by hand: Actions > Make release > Run workflow.
+# The version comes from the code (fetch.go), the text from CHANGELOG.md.
+name: Make release
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Test on Windows
+        run: go test ./...
+      - name: Build
+        run: |
+          set -euo pipefail
+          mkdir -p out/LessClucked
+          CGO_ENABLED=1 go build -trimpath -ldflags "-s -w -extldflags=-static" -o out/LessClucked/lessclucked.exe .
+          cp run.bat sources.yaml allowlist.txt README.md SOURCES.md CHANGELOG.md LICENSE out/LessClucked/
+          version=$(out/LessClucked/lessclucked.exe help | sed -n '1s/^LessClucked \([0-9.]*\) .*/\1/p')
+          test -n "$version"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "ZIP=LessClucked-v$version-windows.zip" >> "$GITHUB_ENV"
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path out/LessClucked -DestinationPath "out/$env:ZIP"
+      - name: Write release text
+        run: |
+          set -euo pipefail
+          tr -d '\r' < CHANGELOG.md | awk -v v="## $VERSION" '$0==v{on=1;next} /^## /{on=0} on' > out/notes.md
+          grep -q '[^[:space:]]' out/notes.md   # stop if the version has no changelog entry
+          cat >> out/notes.md <<EOF
+
+          **Windows:** unpack the whole folder and run \`run.bat\`. The exe is not signed, so SmartScreen may
+          warn and Smart App Control may block it. You can also build it from source.
+
+          Built from commit $GITHUB_SHA.
+          SHA-256: \`$(sha256sum "out/$ZIP" | cut -d' ' -f1)\`
+          EOF
+          cat out/notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" "out/$ZIP" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "LessClucked v$VERSION" --notes-file out/notes.md --prerelease

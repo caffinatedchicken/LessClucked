@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	version     = "0.1.1"
+	version     = "0.1.2"
 	userAgent   = "LessClucked/" + version + " (+https://github.com/caffinatedchicken/LessClucked)"
 	maxDownload = 64 << 20
 )
@@ -58,7 +58,11 @@ func (f *Fetcher) Get(ctx context.Context, rawURL, etag, lastMod string) (*Fetch
 		return nil, err
 	}
 	if u.Scheme == "file" {
-		h, err := os.Open(u.Path)
+		p := u.Path
+		if len(p) > 2 && p[0] == '/' && p[2] == ':' { // file:///C:/lists/x.txt on Windows
+			p = p[1:]
+		}
+		h, err := os.Open(p)
 		if err != nil {
 			return nil, err
 		}
