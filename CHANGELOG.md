@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- BAWK list: Samsung AdHub, Dropbox, Firefox, Windows and Apple app telemetry.
+
 ## 0.2.0
 
 - New: `bawk.txt`, our own small list of ad and telemetry domains that the other sources miss.
