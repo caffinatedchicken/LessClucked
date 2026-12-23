@@ -66,7 +66,7 @@ Once we know what a domain does, it can go in [bawk.txt](bawk.txt), with the rea
 
 ## Status
 
-v0.3.0, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more verified sources, a statistics page.
+v0.3.1, experimental. Changes are in [CHANGELOG.md](CHANGELOG.md). Planned: more verified sources, a statistics page.
 
 ## Licence
 

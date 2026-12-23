@@ -13,20 +13,22 @@ func cmdOverlap(w io.Writer, db *Store, cfg *Config, now time.Time) error {
 	if err != nil {
 		return err
 	}
-	on := map[string]bool{}
+	// Sources on trial are not counted against the others: a merged list would
+	// make the originals it copied from look like copies themselves.
+	used := map[string]bool{}
 	for _, s := range cfg.Sources {
-		on[s.Name] = !s.Disabled
+		used[s.Name] = !s.Disabled && !s.Trial
 	}
 	seen := map[string]int{}
 	for _, r := range rows {
-		if on[r.Source] {
+		if used[r.Source] {
 			seen[r.Value]++
 		}
 	}
 	total, only := map[string]int{}, map[string]int{}
 	for _, r := range rows {
 		total[r.Source]++
-		if seen[r.Value] == 1 {
+		if n := seen[r.Value]; n == 0 || (n == 1 && used[r.Source]) {
 			only[r.Source]++
 		}
 	}
@@ -50,6 +52,6 @@ func cmdOverlap(w io.Writer, db *Store, cfg *Config, now time.Time) error {
 		}
 		fmt.Fprintf(w, "%-20s %9d %10d %4d%%  %s%s\n", s.Name, n, only[s.Name], only[s.Name]*100/n, age, note)
 	}
-	fmt.Fprintln(w, "\"Only here\" compares exact entries. \"Last change\" counts from when this database first saw the list.")
+	fmt.Fprintln(w, "\"Only here\" compares exact entries with the sources we use, not those on trial. \"Last change\" counts from when this database first saw the list.")
 	return nil
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- `overlap` no longer lets a source on trial make the others look like copies. StevenBlack includes all of someonewhocares, which then wrongly showed as 0% unique.
+
 ## 0.3.0
 
 - New list: `telemetry-domains`, with HaGeZi's native tracker lists for Windows, Apple, Samsung, Amazon, LG, Roku, Xiaomi, Huawei and TikTok. The BAWK list has moved here.

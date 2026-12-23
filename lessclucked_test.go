@@ -299,7 +299,9 @@ func TestGaps(t *testing.T) {
 	h.body["/a"] = "0.0.0.0 ads.apple.net\n"
 	h.body["/o"] = "0.0.0.0 ads.apple.net eu.ads.apple.net new.apple.net other.org apple.safe.net\n"
 	h.must("update")
-	if out := h.must("overlap"); !strings.Contains(out, "other                        5          4   80%") {
+	// "a" is fully copied by the trial source, and must still count as unique.
+	if out := h.must("overlap"); !strings.Contains(out, "other                        5          4   80%") ||
+		!strings.Contains(out, "a                            1          1  100%") {
 		t.Error(out)
 	}
 	out := h.must("gaps", "Apple")
