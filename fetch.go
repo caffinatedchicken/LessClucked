@@ -12,7 +12,6 @@ import (
 )
 
 const (
-	version     = "0.1.2"
 	userAgent   = "LessClucked/" + version + " (+https://github.com/caffinatedchicken/LessClucked)"
 	maxDownload = 64 << 20
 )

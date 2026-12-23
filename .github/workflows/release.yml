@@ -1,11 +1,15 @@
-# Started by hand: Actions > Make release > Run workflow.
-# The version comes from the code (fetch.go), the text from CHANGELOG.md.
+# Runs when version.go changes on main, or by hand under Actions.
+# A version that is already released is left alone. The text comes from CHANGELOG.md.
 name: Make release
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [version.go]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release
@@ -15,7 +19,36 @@ defaults:
     shell: bash
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      new: ${{ steps.v.outputs.new }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^const version = "\([0-9.]*\)"$/\1/p' version.go)
+          test -n "$version"
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+          if grep -qxF "v$version" <<< "$tags"; then
+            echo "v$version is already released, nothing to do."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "v$version is new."
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
   windows:
+    needs: check
+    if: needs.check.outputs.new == 'true'
+    permissions:
+      contents: write
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
