@@ -27,8 +27,6 @@ www.apple.com
 amazon.com
 www.amazon.com
 cloudflare.com
-facebook.com
-www.facebook.com
 wikipedia.org
 github.com
 www.github.com
@@ -39,3 +37,16 @@ dropbox.com
 www.dropbox.com
 drive.google.com
 docs.google.com
+
+# Danish essentials. Public services are protected with everything under them.
+*.mitid.dk
+*.nemlog-in.dk
+*.borger.dk
+*.sundhed.dk
+*.skat.dk
+*.virk.dk
+*.e-boks.dk
+postnord.dk
+www.postnord.dk
+dao.as
+www.dao.as

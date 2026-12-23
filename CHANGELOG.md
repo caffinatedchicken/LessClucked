@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Allowlist: Danish public services, PostNord and DAO are protected. Facebook is no longer protected.
+
 ## 0.1.2
 
 - Windows builds are made and tested by GitHub Actions, from the code in this repository.
