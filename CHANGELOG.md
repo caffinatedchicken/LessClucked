@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- BAWK list: Samsung AdHub, Dropbox, Firefox, Windows and Apple app telemetry.
+- BAWK list: Samsung AdHub, Dropbox, Firefox, Windows and Apple app telemetry. Windows diagnostic data may affect Xbox achievements.
 
 ## 0.2.0
 

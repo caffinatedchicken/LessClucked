@@ -20,3 +20,4 @@ telecommand.telemetry.microsoft.com  # Windows Error Reporting, according to Mic
 weather-analytics-events.apple.com   # Apple Weather analytics. Based on the name only
 stocks-analytics-events.apple.com    # Apple Stocks analytics. Based on the name only
 notes-analytics-events.apple.com     # Apple Notes analytics. Based on the name only
+v10.events.data.microsoft.com        # Windows diagnostic data, according to Microsoft's endpoint lists. Side effect: may stop Xbox achievements (not verified)
