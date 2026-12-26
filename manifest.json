@@ -1,0 +1,309 @@
+{
+  "generator": "LessClucked 0.3.3",
+  "generated_at": "2026-12-26T13:14:01Z",
+  "protected_by_allowlist": [
+    {
+      "value": "xp.apple.com",
+      "source": "hagezi-apple"
+    }
+  ],
+  "files": [
+    {
+      "name": "privacy-domains.dandelicence.hosts",
+      "entries": 18,
+      "sha256": "aecc691af8c47fefc4256409f16b0cb6bf9da95126302af317c8dedc7ebb62cc",
+      "sources": [
+        "nordic"
+      ]
+    },
+    {
+      "name": "privacy-domains.dandelicence.txt",
+      "entries": 18,
+      "sha256": "508a1e42887ef6f3b98247d7a4dbb4342a5cf09d18e3acfaa88e2e8ff6544cb4",
+      "sources": [
+        "nordic"
+      ]
+    },
+    {
+      "name": "privacy-domains.gpl3.hosts",
+      "entries": 96907,
+      "sha256": "b3af0a8e4dcf00b98bf9e4de6fb03947097a8485c92c6bae70c18147f1bac580",
+      "sources": [
+        "easyprivacy",
+        "easylist",
+        "adguard-ads",
+        "adguard-tracking"
+      ]
+    },
+    {
+      "name": "privacy-domains.gpl3.txt",
+      "entries": 96907,
+      "sha256": "bece687239fa6bd7edfb402465e666effcc9cd8a4ca574506413401a5d55796c",
+      "sources": [
+        "easyprivacy",
+        "easylist",
+        "adguard-ads",
+        "adguard-tracking"
+      ]
+    },
+    {
+      "name": "privacy-domains.noncommercial.hosts",
+      "entries": 7736,
+      "sha256": "4b45416d83adb20f24d9a1a5d66b0bb69f338dc62c016ef212bae7fa6b7482ba",
+      "sources": [
+        "someonewhocares"
+      ]
+    },
+    {
+      "name": "privacy-domains.noncommercial.txt",
+      "entries": 7736,
+      "sha256": "47fd0b097835514faafdb9967be40a927853533743c94de46f362f93544d8acd",
+      "sources": [
+        "someonewhocares"
+      ]
+    },
+    {
+      "name": "telemetry-domains.gpl3.hosts",
+      "entries": 2640,
+      "sha256": "d3ce0f39b4534bef96a542ca2eb7e110e7f4826282c9d919a6f015a42f5ce8d5",
+      "sources": [
+        "bawk",
+        "hagezi-winoffice",
+        "hagezi-apple",
+        "hagezi-samsung",
+        "hagezi-amazon",
+        "hagezi-lgwebos",
+        "hagezi-roku",
+        "hagezi-xiaomi",
+        "hagezi-huawei",
+        "hagezi-tiktok"
+      ]
+    },
+    {
+      "name": "telemetry-domains.gpl3.txt",
+      "entries": 2640,
+      "sha256": "d069ffbc7208d876c6196bc06b17a3b9ac9c61ba3398b32ba737e40669692d94",
+      "sources": [
+        "bawk",
+        "hagezi-winoffice",
+        "hagezi-apple",
+        "hagezi-samsung",
+        "hagezi-amazon",
+        "hagezi-lgwebos",
+        "hagezi-roku",
+        "hagezi-xiaomi",
+        "hagezi-huawei",
+        "hagezi-tiktok"
+      ]
+    },
+    {
+      "name": "threats-domains.dandelicence.hosts",
+      "entries": 97,
+      "sha256": "1110cf793fb44e011e03c0df20faa25bd6560ae72901b559f9533a8fae7652de",
+      "sources": [
+        "nordic"
+      ]
+    },
+    {
+      "name": "threats-domains.dandelicence.txt",
+      "entries": 97,
+      "sha256": "beba484dc2c18c54e416377ec9e15676474cd11e54153b14e97e4ad86dce5a36",
+      "sources": [
+        "nordic"
+      ]
+    },
+    {
+      "name": "threats-domains.noncommercial.hosts",
+      "entries": 4647,
+      "sha256": "8cc557e374268644a12e80e6e9cfc1695f6c8598b0d82a34acebd2a089312170",
+      "sources": [
+        "someonewhocares"
+      ]
+    },
+    {
+      "name": "threats-domains.noncommercial.txt",
+      "entries": 4647,
+      "sha256": "53414a1cdfbf7897050d39b4c8c7c12f96d4a96338bb215df4805030ba99c17e",
+      "sources": [
+        "someonewhocares"
+      ]
+    },
+    {
+      "name": "threats-domains.open.hosts",
+      "entries": 130061,
+      "sha256": "2b03fb76b01140a490d4e45192c058a6bf64381d8b3c6a0031649280a6f0e86a",
+      "sources": [
+        "cert-polska"
+      ]
+    },
+    {
+      "name": "threats-domains.open.txt",
+      "entries": 130061,
+      "sha256": "7bfa550175ad78d4ecc58a456d870f68ded7fb84012e9ff59cd5866483ed9528",
+      "sources": [
+        "cert-polska"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "bawk",
+      "homepage": "https://github.com/caffinatedchicken/LessClucked/blob/main/bawk.txt",
+      "license": "GPL-3.0",
+      "attribution": "LessClucked, BAWK Collective",
+      "status": "ok",
+      "message": "unchanged",
+      "entries": 14,
+      "last_good_download": "2026-12-26T07:26:10Z"
+    },
+    {
+      "name": "someonewhocares",
+      "homepage": "https://someonewhocares.org/hosts/",
+      "license": "Non-commercial redistribution with URL and attribution kept",
+      "attribution": "Dan Pollock, someonewhocares.org",
+      "status": "ok",
+      "entries": 12383,
+      "last_good_download": "2026-12-25T19:08:34Z"
+    },
+    {
+      "name": "easyprivacy",
+      "homepage": "https://easylist.to/",
+      "license": "CC BY-SA 3.0 or later (https://creativecommons.org/licenses/by-sa/3.0/), or GPL-3.0 or later",
+      "attribution": "The EasyList authors",
+      "status": "ok",
+      "entries": 43743,
+      "last_good_download": "2026-12-25T19:08:34Z"
+    },
+    {
+      "name": "easylist",
+      "homepage": "https://easylist.to/",
+      "license": "CC BY-SA 3.0 or later (https://creativecommons.org/licenses/by-sa/3.0/), or GPL-3.0 or later",
+      "attribution": "The EasyList authors",
+      "status": "ok",
+      "entries": 51329,
+      "last_good_download": "2026-12-25T19:08:34Z"
+    },
+    {
+      "name": "adguard-ads",
+      "homepage": "https://github.com/AdguardTeam/AdguardFilters",
+      "license": "GPL-3.0",
+      "attribution": "AdGuard",
+      "status": "ok",
+      "entries": 898,
+      "last_good_download": "2026-12-25T19:08:34Z"
+    },
+    {
+      "name": "adguard-tracking",
+      "homepage": "https://github.com/AdguardTeam/AdguardFilters",
+      "license": "GPL-3.0",
+      "attribution": "AdGuard",
+      "status": "ok",
+      "entries": 1575,
+      "last_good_download": "2026-12-25T19:08:34Z"
+    },
+    {
+      "name": "nordic",
+      "homepage": "https://github.com/DandelionSprout/adfilt",
+      "license": "Dandelicence 1.4 (https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md)",
+      "attribution": "Dandelion Sprout",
+      "status": "ok",
+      "message": "unchanged",
+      "entries": 115,
+      "last_good_download": "2026-12-25T19:08:34Z"
+    },
+    {
+      "name": "hagezi-winoffice",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "license": "GPL-3.0",
+      "attribution": "HaGeZi (Windows, Office and MSN)",
+      "status": "ok",
+      "entries": 399,
+      "last_good_download": "2026-12-26T07:26:10Z"
+    },
+    {
+      "name": "hagezi-apple",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "license": "GPL-3.0",
+      "attribution": "HaGeZi (Apple)",
+      "status": "ok",
+      "message": "unchanged",
+      "entries": 97,
+      "last_good_download": "2026-12-26T07:26:10Z"
+    },
+    {
+      "name": "hagezi-samsung",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "license": "GPL-3.0",
+      "attribution": "HaGeZi (Samsung)",
+      "status": "ok",
+      "message": "unchanged",
+      "entries": 194,
+      "last_good_download": "2026-12-26T07:26:10Z"
+    },
+    {
+      "name": "hagezi-amazon",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "license": "GPL-3.0",
+      "attribution": "HaGeZi (Amazon devices, shopping and video)",
+      "status": "ok",
+      "entries": 374,
+      "last_good_download": "2026-12-26T07:26:10Z"
+    },
+    {
+      "name": "hagezi-lgwebos",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "license": "GPL-3.0",
+      "attribution": "HaGeZi (LG TVs)",
+      "status": "ok",
+      "entries": 463,
+      "last_good_download": "2026-12-26T07:26:10Z"
+    },
+    {
+      "name": "hagezi-roku",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "license": "GPL-3.0",
+      "attribution": "HaGeZi (Roku)",
+      "status": "ok",
+      "message": "unchanged",
+      "entries": 54,
+      "last_good_download": "2026-12-26T07:26:10Z"
+    },
+    {
+      "name": "hagezi-xiaomi",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "license": "GPL-3.0",
+      "attribution": "HaGeZi (Xiaomi)",
+      "status": "ok",
+      "entries": 364,
+      "last_good_download": "2026-12-26T07:26:10Z"
+    },
+    {
+      "name": "hagezi-huawei",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "license": "GPL-3.0",
+      "attribution": "HaGeZi (Huawei)",
+      "status": "ok",
+      "message": "unchanged",
+      "entries": 147,
+      "last_good_download": "2026-12-26T07:26:10Z"
+    },
+    {
+      "name": "hagezi-tiktok",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "license": "GPL-3.0",
+      "attribution": "HaGeZi (TikTok)",
+      "status": "ok",
+      "entries": 540,
+      "last_good_download": "2026-12-26T07:26:10Z"
+    },
+    {
+      "name": "cert-polska",
+      "homepage": "https://cert.pl/en/warning-list/",
+      "license": "Free for any purpose, no warranty",
+      "attribution": "CERT Polska / NASK-PIB warning list (no endorsement implied)",
+      "status": "ok",
+      "entries": 130061,
+      "last_good_download": "2026-12-26T07:26:10Z"
+    }
+  ]
+}

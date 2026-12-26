@@ -1,0 +1,28 @@
+# Title: LessClucked - Nordic ads
+# Expires: 24 hours
+# Homepage: https://github.com/caffinatedchicken/LessClucked
+# List: privacy-domains.dandelicence
+# Generated: 2026-12-26T13:14:01Z
+# Entries: 18
+# Changed from the originals: merged, cleaned, sorted.
+# Source: Dandelion Sprout (https://github.com/DandelionSprout/adfilt)
+#   Licence: Dandelicence 1.4 (https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md)
+
+adext.inkclub.com
+banner.3loops.com
+bilborsen.webannonse.no
+desidert.no
+drbrand.herokuapp.com
+elderlyscissors.com
+gtm.findroommate.dk
+hagebakken.no
+idj.no
+lib.idg.no
+marked.no
+mdb.nu
+smartembedhandlelokalt.getbagera.no
+storustovu.dk
+svindel.info
+trafikkskoleapp.no
+www-presse-fotos-dk.filesusr.com
+zuuvicdn.com

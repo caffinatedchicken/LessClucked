@@ -1,0 +1,107 @@
+# Title: LessClucked - Nordic scams
+# Expires: 6 hours
+# Homepage: https://github.com/caffinatedchicken/LessClucked
+# List: threats-domains.dandelicence
+# Generated: 2026-12-26T13:14:01Z
+# Entries: 97
+# Changed from the originals: merged, cleaned, sorted.
+# Source: Dandelion Sprout (https://github.com/DandelionSprout/adfilt)
+#   Licence: Dandelicence 1.4 (https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md)
+
+102.112.2o7.net
+a2ics.eu
+acc-inf.com
+acc-ntfix.com
+be-sms.com
+betzykrisesenter.no
+cinefique.com
+cionialessio.it
+citra2010oslo.no
+connection-info.com
+dao-as.cc
+dao-as.com
+dao-as.top
+dao-as.vip
+dao-as.xyz
+dao-ascu.top
+dao-asdk.cc
+dao-asdk.vip
+dao-ase.vip
+dao-asi.vip
+dao-asl.vip
+dao-aso.cc
+dao-asr.cc
+dao-asr.vip
+dao-ass.cc
+dao-ass.vip
+daobo.bond
+daodo.bond
+daoicom.bond
+daoteams.com
+daoxo.bond
+digiter.no
+disneyplus-tv.com
+dkfodboldstore.com
+earnifi-claiming.com
+eccolabgroup.com
+flix-area.com
+flix-request.com
+fr135.net
+fredfiber.no
+galerijajava.ba
+geometra-bologna.it
+gogle.net
+havfruen4220.dk
+healtheweb.co.uk
+inquisitivebed.info
+is-a-personaltrainer.com
+kjaerra.no
+kontrast1.no
+liveshopdealz.com
+lnfoskonto.com
+look-like-star.myshopify.com
+my-subscriptions.net
+myups-pakket.com
+myups.express
+nestnose.com
+netfx-acc.com
+ney-acc.com
+niupaiba.com
+nofotballshop.com
+nono.qpon
+nordeninterior.weebly.com
+norskmatkultur.no
+ntfx-acc.com
+nyematoghelse.no
+oslo-tannlegene.no
+ozarkvillage.net
+p-stn.net
+pakke.click
+payement-renew.me
+pensjonistferie.no
+postuin.bond
+replicapatekphilippe.com
+replicarolexyachtmaster.com
+s.free.fr
+securmarksykkel.no
+sitey.me
+sky.gs
+smallrise.com
+smsb.co
+srilanka.no
+statautos.com
+static-dscn.net
+tachyoniums.eu.com
+tnord.qpon
+topshineauto.no
+trackingfindups.com
+trackingpackage.express
+trmff.wpengine.com
+tromselementbygg.no
+ultimate-tech-products.myshopify.com
+ups-packaging.delivery
+upsbezahlung.com
+vidcopa.me
+wirexapp.africa.com
+y6.no
+yttersiden.no
